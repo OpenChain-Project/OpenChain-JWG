@@ -9,7 +9,7 @@
 1. [ライセンス情報の必要性](#1-ライセンス情報の必要性)
 1. [必要なライセンス情報の項目](#2-必要なライセンス情報の項目)
 1. [ライセンス情報の作成手順](#3-ライセンス情報の作成手順)
-1. [ライセンス情報のサンプル](#4-ライセンス情報のサンプル)
+1. [ライセンス情報のテンプレートと記載例](#4-ライセンス情報のテンプレートと記載例)
 
 ## 1. ライセンス情報の必要性 
 
@@ -27,7 +27,7 @@ OSSが製品に組み込まれて販売されるまでには、OSSを入手し�
 
 上記課題を検討した上で、本文書は、必要十分で最低限のライセンス情報を定義することで、簡単で正確なライセンス情報の生成が誰にでも可能となることを目指しています。また、必要十分で最低限のライセンス情報をSPDX Liteとして定義し、SPDX仕様に提案しています[^spdxlite]。以下では、簡単にSPDXおよびSPDX Liteについて説明します。
 
-[^spdxlite]: この表現は現在では正確ではありませんが、歴史的経緯を尊重してこのままにしておきます。SPDX LiteはSPDX 2.2でSPDXの一部（Appendix VIII）として取り込まれました。(SPDX 2.3ではAnnex G)
+[^spdxlite]: この表現は現在では正確ではありませんが、歴史的経緯を尊重してこのままにしておきます。SPDX LiteはSPDX 2.2でSPDXの一部（Appendix VIII）として取り込まれました(SPDX 2.3ではAnnex G)。なお、本ガイドラインはSPDX 2.2/2.3を対象としており、SPDX 3.0以降には対応していません。
 
 #### SPDX
 
@@ -416,47 +416,58 @@ busyboxのように、アプリケーション一式をソフトウェア パッ
 [SPDX License List](https://spdx.org/licenses/)に掲載されているライセンス（busyboxでは「GPL-2.0-only」）のOSSの場合、こちらの項目は使いませんので「NOASSERTION」とします。
 
 
-## 4. ライセンス情報のサンプル
+## 4. ライセンス情報のテンプレートと記載例
 
-### Microsoft ExcelによるSPDX Lite記入テンプレート
-SPDX LiteをMicrosoft Excelで手書き記入する場合のテンプレート
-https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/template/SPDXLite-Template.xltx
+### SPDX Lite記入テンプレート
+- [Microsoft Excel用テンプレート(.xltx)](https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/template/SPDXLite-Template.xltx)
+   Microsoft Excelなどで手作業で作成する場合に利用できます。
+- [LibreOffice用テンプレート(.ots)](https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/template/SPDXLite-Template.ots)
+   LibreOffice Calcなどで手作業で作成する場合に利用できます。
+- [tag:value形式用テンプレート(.txt)](https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/template/tag-value.txt)
+   SPDXのtag:value形式で作成するためのテキストファイルです。テキストエディタなどで編集できます。
 
+**【注意】対応するSPDXバージョンについて**  
+ここで提供しているテンプレートは、**SPDX 2.2 / 2.3** で定義されているSPDX Lite（SPDX 2.2 Appendix VIII / SPDX 2.3 Annex G）に基づいています。データモデルが異なる **SPDX 3.0（およびSPDX 3のLiteプロファイル）には対応していません**のでご注意ください。
 
-このテンプレートに記載されている「SPDX Section no.」は、本guidelineで「corresponding SPDX section no.」と記載されているSPDX仕様書上のsection番号に対応しています。
+スプレッドシート形式のテンプレートに記載されている「SPDX Section no.」は、本ガイドラインで「corresponding SPDX v2.2 section no.」と記載されているSPDX v2.2仕様書上のsection番号に対応しています。
 
-このテンプレートには、入力先として二つのシートが用意されています。SPDX Liteファイル毎の情報を記載するシート(* )と、対象となるソフトウェアパッケージ毎のライセンス情報を記載するシート、両方への記載が必要です。
+スプレッドシート形式のテンプレートには、入力先として以下の二つのシートが用意されています。
+- SPDX Liteファイル毎の情報を記載するシート（"Document Creation Information"シート、2章の L1.1〜L1.7 に相当）
+- ライセンス情報を記載するシート（"Package Information"シート、2章の L2.1〜L3.4 に相当）
 
-(* )概ね、記載変更の必要がないため、別個のシートとして独立したテンプレートにしています。
+両方のシートへの記載が必要です。
+
+なお、SPDX Liteファイル全体に関する情報と個々のソフトウェアパッケージに関する情報を区別するため、テンプレートでは別個のシートとして独立させています。[^template-sheet]
+[^template-sheet]: 以前は「SPDX Liteファイル毎の情報」は「ライセンス情報」と比べて更新頻度が低いとの考えから、「概ね、記載変更の必要がないため、別個のシートとして独立したテンプレートにしています。」と書いていました。ですが、例えば、パッケージ情報を追加するたびにCreatedも更新することになるので、更新頻度の差ではありません。ただし、L1とL2、L3で分けるのは概念として妥当と考えられますので、今でも当初の構造を維持しています。
 
 ### OSS単独の構成
-例)SPDX tools https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/SPDX-tools-spdxlite.txt
+単一のOSSパッケージ（SPDX tools）を対象とした記載例です。
+- [SPDX tools の記載例（tag:value形式）](https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/SPDX-tools-spdxlite.txt)
 
 ### 受託開発の納品物でOSSを利用している構成
-受託開発の納品物で複数のOSSを利用している場合の記載例
-https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/SPDX-Lite-sample.xlsx
+受託開発の納品物において、複数のOSSを組み合わせて利用している場合の記載例です。1つのファイル内に複数のパッケージ情報（Package Information）を並べて記載する形式のサンプルとなっています。
+- [受託開発の納品物向け記載例（スプレッドシート）](https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/SPDX-Lite-sample.xlsx)
 
 ### その他の記載例
-複数のOSSが含まれるパッケージなどの記載例を、以下に収納しています(* )。
-https://github.com/OpenChain-Project/OpenChain-JWG/tree/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample
+複数のOSSが含まれるパッケージなどの記載例を、以下に収納しています(\* )。
+- [その他の記載例一覧（GitHubディレクトリ）](https://github.com/OpenChain-Project/OpenChain-JWG/tree/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample)
+- [SPDX tools（Apache Log4jをライブラリとして利用している設定、tag:value形式）](https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/SPDXtools-log4j-SPDXLite.txt)
 
-(* )これらの事例を収めたシートは、一部、議論途上もしくは古い仕様案で記載されたものがあります。準拠すべきフォーマットについては、最新版のテンプレートをご利用ください。
+(\* )これらの事例を収めたファイルやシートは、一部、議論途上もしくは古い仕様案で記載されたものがあります。準拠すべきフォーマットについては、最新版のテンプレートをご利用ください。
 
 ### 組込み製品でOSSを活用している構成
-例)Linux kernelソースコードの入手先が変わる一例
-(サプライチェーンを下っていくに従って、「入手先」を記載変更する事例）
+Linux kernelソースコードの入手先が変わる一例
+（サプライチェーンを下っていくに従って、「入手先」を記載変更する事例）[^nolink]
+[^nolink]: 対応する例が見当たらないですが、歴史的経緯を尊重してこのままにしておきます。
 
 ### サプライチェーンで受け渡す際の構成
-4社の受託開発の納品物で複数のOSSを利用している場合の記載例
-4社からそれぞれ納品されるOSS情報を1ファイルに纏め、
-サプライチェーン上流にOSS情報を受け渡す場合の例になります。
+4社の受託開発の納品物で複数のOSSを利用している場合の記載例です。
+4社からそれぞれ納品されるOSS情報を1ファイルに纏め、サプライチェーン下流にOSS情報を受け渡す場合の例になります。
+
 ![SupplyChain](./SupplyChain-en.png)
 
-4社のSPDX Liteファイル
-https://github.com/OpenChain-Project/OpenChain-JWG/tree/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/sample_in_supply_chain
-
-4社の納品物のOSS情報を1ファイルに纏めたファイル
-https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/sample_in_supply_chain/spdx_lite_sample_all.xlsx
+- [4社のSPDX Liteファイル](https://github.com/OpenChain-Project/OpenChain-JWG/tree/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/sample_in_supply_chain)
+- [4社の納品物のOSS情報を1ファイルに纏めたファイル](https://github.com/OpenChain-Project/OpenChain-JWG/blob/master/subgroups/sbom-sg/outcomes/SPDX-Lite/sample/sample_in_supply_chain/spdx_lite_sample_all.xlsx)
 
 ## 補足: ソースコードに修正を加えて提供する場合
 入手したソースコードに修正（パッチ）を加えて配布・納品する場合、提供形態（「元コードとパッチを別々に提供」か「一体で提供」か）によって各タグの記載方法が異なります。
